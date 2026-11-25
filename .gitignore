@@ -1,0 +1,21 @@
+# 4D data, logs and derived files
+[dD][aA][tT][aA]/
+Data.zip
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+
+# 4D backups and their history (local paths)
+*.4BK
+*.4BL
+backupHistory.json
+
+# AI settings hold the OpenAI API key in plain text
+Project/Sources/AIProviders.json
+
+# Local tooling
+.claude/
+
+# System files
+.DS_Store

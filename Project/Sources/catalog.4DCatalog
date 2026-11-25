@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="Aisle" uuid="A200ADDB22544B8AACD2215BB06E06EF" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Product" uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" id="1">
+		<field name="ID" uuid="AD104371C1164219AAC860019E7EF78B" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="barcode" uuid="DB69C2978738496CA05A58F67B459251" type="10" limiting_length="20" id="2"/>
+		<field name="name" uuid="FF736887415147B991011262F8DEFBB8" type="10" id="3"/>
+		<field name="brand" uuid="F051D0037B264BDBB0F85294584BDF21" type="10" limiting_length="120" id="4"/>
+		<field name="categories" uuid="4F8E5A7C3A714E55BB6DF6A7F1814B95" type="10" id="5"/>
+		<field name="mainCategory" uuid="2898D8A2FCF343BF9FAAA450326754DE" type="10" limiting_length="120" id="6"/>
+		<field name="ingredients" uuid="7BE99523D71C48EFBAA82A0D3216FE70" type="10" id="7"/>
+		<field name="allergens" uuid="13759C23672C454084C147A9DD304DE6" type="10" id="8"/>
+		<field name="labels" uuid="262214E7DDE54E999A7DB4760C686A2D" type="10" id="9"/>
+		<field name="nutriScore" uuid="8AB35F1526504141AE40FA8B1A77D985" type="10" limiting_length="1" id="10"/>
+		<field name="countries" uuid="7FD4C0A6E56C4104BCDA9A528803B7C7" type="10" id="11"/>
+		<field name="imageUrl" uuid="BF751F32DD594983A2E2446461BCCCD6" type="10" id="12"/>
+		<field name="inStockAt" uuid="C45F4153369A4F3BAB60E45C61B4C5DA" type="10" id="13"/>
+		<field name="batch" uuid="9C1D9B95C7744E1A8500E95C62A90591" type="4" id="14"/>
+		<field name="embedding" uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" type="21" blob_switch_size="2147483647" id="15">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<field name="embeddingUnindexed" uuid="42FAD1ACA2324AE69FDB778A69E2C78A" type="21" blob_switch_size="2147483647" id="16">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="AD104371C1164219AAC860019E7EF78B"/>
+	</table>
+	<table name="StagedProduct" uuid="5E1B6874E29F4C59A2C245C4AE6472EA" id="2">
+		<field name="ID" uuid="006568BFC08F43178123209E1AC62B4D" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="barcode" uuid="EDB950185B7E4B2DA8D0BF09452A2817" type="10" limiting_length="20" id="2"/>
+		<field name="name" uuid="4C1113E0D365401383818D072A875B5F" type="10" id="3"/>
+		<field name="brand" uuid="EE3FDDE417F64D5FB6D57CC366E7A557" type="10" limiting_length="120" id="4"/>
+		<field name="categories" uuid="5CA4C107A1CC4220BDDB228D2827F708" type="10" id="5"/>
+		<field name="mainCategory" uuid="B02A17698A78433D9ECE252A1AD37FD2" type="10" limiting_length="120" id="6"/>
+		<field name="ingredients" uuid="7A89A8D205C84FBA934DD413002835DC" type="10" id="7"/>
+		<field name="allergens" uuid="F07FBF4FE2784CC2AFD178F799F5C401" type="10" id="8"/>
+		<field name="labels" uuid="12A468B3B703494287A6F938AC2F9022" type="10" id="9"/>
+		<field name="nutriScore" uuid="DDB7131C09CB4595B56BCAB862B3B2E6" type="10" limiting_length="1" id="10"/>
+		<field name="countries" uuid="B97F7166F67747DB8CDE15815DDF4C26" type="10" id="11"/>
+		<field name="imageUrl" uuid="CB6BE60A88964A5DAFA736CCB3E7FA77" type="10" id="12"/>
+		<field name="inStockAt" uuid="E5CD7DFCAC634D588E3D31DEFFD1CBBA" type="10" id="13"/>
+		<field name="batch" uuid="B0C26CBC74CE4E2282F1CEA58C815E2C" type="4" id="14"/>
+		<field name="embedding" uuid="C13741C5ECC1486FA54A291D9374E1E4" type="21" blob_switch_size="2147483647" id="15">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="006568BFC08F43178123209E1AC62B4D"/>
+	</table>
+	<table name="Store" uuid="9D65D7B9CFDB4FD0BC7071B2D2D52008" id="3">
+		<field name="ID" uuid="6E26F8832D134F2194C9BAC3AF02F799" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="0B08E65615504D2888BF2922AC427B9A" type="10" limiting_length="3" id="2"/>
+		<field name="name" uuid="368076E6ACD3428A83AF6FE71E87E23A" type="10" limiting_length="80" id="3"/>
+		<field name="city" uuid="A5FED5B4FAEA4729B9E372BC26DD45EB" type="10" limiting_length="80" id="4"/>
+		<primary_key field_name="ID" field_uuid="6E26F8832D134F2194C9BAC3AF02F799"/>
+	</table>
+	<table name="QueryVector" uuid="9BC702D781DC486982E11C0A34F74A5E" id="5">
+		<field name="ID" uuid="9FB146D00CCA4CD28B80CBBF2A7021A3" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="text" uuid="FCB7EE4D54A2434CB63779F8787E4E92" type="10" limiting_length="300" id="2"/>
+		<field name="embedding" uuid="B3B47DB218AD49839ECE785D50757870" type="21" blob_switch_size="2147483647" id="3">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<field name="createdAt" uuid="CE919AD774B74F278D5512968139AB8A" type="10" limiting_length="30" id="4"/>
+		<primary_key field_name="ID" field_uuid="9FB146D00CCA4CD28B80CBBF2A7021A3"/>
+	</table>
+	<table name="DuplicatePair" uuid="EDE59E4FEF3A42B69046277957895251" id="6">
+		<field name="ID" uuid="776C403DAEEA44238721B9A027EAB301" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="category" uuid="1EF4D0588CAB4DC498671CED5FF5FF0F" type="10" limiting_length="120" id="2"/>
+		<field name="first_ID" uuid="21EE69271B874BDEAF05596ABC3E95CB" type="4" id="3"/>
+		<field name="second_ID" uuid="6F1481BB89AE4F27A61A97897D476897" type="4" id="4"/>
+		<field name="similarity" uuid="9C50BF969ED94731BD42BB24E55AC694" type="6" id="5"/>
+		<field name="status" uuid="7D8A908F6749424E82505C197F513D27" type="10" limiting_length="12" id="6"/>
+		<field name="foundAt" uuid="B59BF3FFB11948CDA8E1BB8F0ED6B1B0" type="10" limiting_length="30" id="7"/>
+		<primary_key field_name="ID" field_uuid="776C403DAEEA44238721B9A027EAB301"/>
+	</table>
+	<table name="SupplierFile" uuid="7400A8DC8D4245D6A714E8FB8D5CB133" id="7">
+		<field name="ID" uuid="9DC69384E5FE4F9AB103145E8F23FF66" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="5022A74ABEB74DCE92065D040BB7056A" type="10" limiting_length="120" id="2"/>
+		<field name="supplier" uuid="8DB3A71D0C424AC881166F4A89ACF6FB" type="10" limiting_length="80" id="3"/>
+		<field name="receivedOn" uuid="381704CF33554A398EBD4D052022D786" type="10" limiting_length="20" id="4"/>
+		<field name="lineCount" uuid="885BE3D8D69240A683D27355B5B4B4E5" type="4" id="5"/>
+		<field name="status" uuid="F981CE17C7E04D1AB202ABD42B3AD23F" type="10" limiting_length="12" id="6"/>
+		<primary_key field_name="ID" field_uuid="9DC69384E5FE4F9AB103145E8F23FF66"/>
+	</table>
+	<table name="SupplierLine" uuid="7D556095BE5F494A9695B99B635AA4C2" id="8">
+		<field name="ID" uuid="8DF7CBF026D943A98904E2A5B55A0124" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="file_ID" uuid="0E3268A017E040EAB3BBF70CBC0F9F12" type="4" id="2"/>
+		<field name="lineNumber" uuid="0E77250DF123436BAB3B5EB39C3387F5" type="4" id="3"/>
+		<field name="barcode" uuid="0692482C70E7449E8FFC16490EDB4D0F" type="10" limiting_length="20" id="4"/>
+		<field name="name" uuid="8D8867C7B3EB4FCFB899B8F96649FE28" type="10" id="5"/>
+		<field name="brand" uuid="16EC993856B142698851F5AD0C5A87E9" type="10" limiting_length="120" id="6"/>
+		<field name="mainCategory" uuid="6E567DD82D584AB88FF0350A5DCCB3A5" type="10" limiting_length="120" id="7"/>
+		<field name="categories" uuid="269C3957C58E4B74AD9BB3D8429E0E77" type="10" id="8"/>
+		<field name="ingredients" uuid="BB810D27ED7445B6BAED3EA179E707A3" type="10" id="9"/>
+		<field name="allergens" uuid="30D568E390794345A5E008DAFDAE6B74" type="10" id="10"/>
+		<field name="labels" uuid="EC9FB2165F4649E8AE59254C49A2DD9B" type="10" id="11"/>
+		<field name="nutriScore" uuid="3C70D7C740A242F2B465FFED2EF5EBAD" type="10" limiting_length="1" id="12"/>
+		<field name="countries" uuid="F646C1FCA84A42C1B7490C69BE6C31AC" type="10" id="13"/>
+		<field name="imageUrl" uuid="FAE53B8520084D63A704F5AF70B21641" type="10" id="14"/>
+		<field name="expected" uuid="F0241A5F6BA845FAB93F6E0DF7EAB430" type="10" limiting_length="10" id="15"/>
+		<field name="expectedBarcode" uuid="07A5B9129C974F1182A0C67D31C464DD" type="10" limiting_length="20" id="16"/>
+		<field name="verdict" uuid="973CFAD7A33C4E6684AF7BA89E595165" type="10" limiting_length="10" id="17"/>
+		<field name="match_ID" uuid="4B8964E1DCAB4A72938636DE74C27258" type="4" id="18"/>
+		<field name="similarity" uuid="1B4C9EAF9DA64065A6D3A3138C78D062" type="6" id="19"/>
+		<field name="embedding" uuid="4558AD255A9340DDBBF035DA6CD584F2" type="21" blob_switch_size="2147483647" id="20">
+			<field_extra class_id="4D.Vector"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="8DF7CBF026D943A98904E2A5B55A0124"/>
+	</table>
+	<relation uuid="E2201822779749D3ACD7AC02B1164734" name_Nto1="first" name_1toN="duplicatesAsFirst" state="1">
+		<related_field kind="source">
+			<field_ref uuid="21EE69271B874BDEAF05596ABC3E95CB" name="first_ID">
+				<table_ref uuid="EDE59E4FEF3A42B69046277957895251" name="DuplicatePair"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="AD104371C1164219AAC860019E7EF78B" name="ID">
+				<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="9FAF1C953F424DF6A149D582F8C9504B" name_Nto1="second" name_1toN="duplicatesAsSecond" state="1">
+		<related_field kind="source">
+			<field_ref uuid="6F1481BB89AE4F27A61A97897D476897" name="second_ID">
+				<table_ref uuid="EDE59E4FEF3A42B69046277957895251" name="DuplicatePair"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="AD104371C1164219AAC860019E7EF78B" name="ID">
+				<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="B61F614996A941BC8861F58271AFBB9F" name_Nto1="file" name_1toN="lines" state="1">
+		<related_field kind="source">
+			<field_ref uuid="0E3268A017E040EAB3BBF70CBC0F9F12" name="file_ID">
+				<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="9DC69384E5FE4F9AB103145E8F23FF66" name="ID">
+				<table_ref uuid="7400A8DC8D4245D6A714E8FB8D5CB133" name="SupplierFile"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="0DB5755657FD4B56BA577C1DD290F021" name_Nto1="match" name_1toN="supplierLines" state="1">
+		<related_field kind="source">
+			<field_ref uuid="4B8964E1DCAB4A72938636DE74C27258" name="match_ID">
+				<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="AD104371C1164219AAC860019E7EF78B" name="ID">
+				<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="keywords" name="inStockAt_keywords" uuid="01740CB1B0254871AF54E7AE65C5032F" type="3">
+		<field_ref uuid="C45F4153369A4F3BAB60E45C61B4C5DA" name="inStockAt">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="0F6677A8B68D44F78398B7E778B5360F" type="3">
+		<field_ref uuid="1EF4D0588CAB4DC498671CED5FF5FF0F" name="category">
+			<table_ref uuid="EDE59E4FEF3A42B69046277957895251" name="DuplicatePair"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="1C7D41ACD0D0481B8BEC73078B3798C5" type="1">
+		<field_ref uuid="DB69C2978738496CA05A58F67B459251" name="barcode">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="1E6C940D5CCD44368481B4B30B06FDC2" type="1">
+		<field_ref uuid="EDB950185B7E4B2DA8D0BF09452A2817" name="barcode">
+			<table_ref uuid="5E1B6874E29F4C59A2C245C4AE6472EA" name="StagedProduct"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="embedding_cosine" uuid="2AA377308D4A4551983C66159C8EC865" type="20">
+		<field_ref uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" name="embedding">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="6943F8CED21A474AB9E2FBDD0AFBF2C4" type="1">
+		<field_ref uuid="006568BFC08F43178123209E1AC62B4D" name="ID">
+			<table_ref uuid="5E1B6874E29F4C59A2C245C4AE6472EA" name="StagedProduct"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="73109A2DB3D94BB9B29DD243F7C8FDE5" type="3">
+		<field_ref uuid="B0C26CBC74CE4E2282F1CEA58C815E2C" name="batch">
+			<table_ref uuid="5E1B6874E29F4C59A2C245C4AE6472EA" name="StagedProduct"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="7BB5E9F0D87941B08F33C41B10D97E50" type="3">
+		<field_ref uuid="2898D8A2FCF343BF9FAAA450326754DE" name="mainCategory">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="7CCFF20534664FA68F7ACE7817235BD8" type="3">
+		<field_ref uuid="9C1D9B95C7744E1A8500E95C62A90591" name="batch">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="8B097D5DED2248AF9871EDFDF7E89561" type="1">
+		<field_ref uuid="6E26F8832D134F2194C9BAC3AF02F799" name="ID">
+			<table_ref uuid="9D65D7B9CFDB4FD0BC7071B2D2D52008" name="Store"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="8BAF9A39ADC04CBCB5CD70EF883C0EFA" type="3">
+		<field_ref uuid="7D8A908F6749424E82505C197F513D27" name="status">
+			<table_ref uuid="EDE59E4FEF3A42B69046277957895251" name="DuplicatePair"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="8D4A291CE9CD48518C4F209C2C29DBD8" type="1">
+		<field_ref uuid="F051D0037B264BDBB0F85294584BDF21" name="brand">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="972B5D914B404D8DA3CB13CF481E2974" type="1">
+		<field_ref uuid="0B08E65615504D2888BF2922AC427B9A" name="code">
+			<table_ref uuid="9D65D7B9CFDB4FD0BC7071B2D2D52008" name="Store"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="99DD81B92B964C62963D1EEA9823679D" type="3">
+		<field_ref uuid="0E3268A017E040EAB3BBF70CBC0F9F12" name="file_ID">
+			<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="B17A64C7ED934BB1A46DF2EA5E24A842" type="3">
+		<field_ref uuid="8AB35F1526504141AE40FA8B1A77D985" name="nutriScore">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="E4C7A9FB692841F9A0FFE532627D1EC3" type="3">
+		<field_ref uuid="973CFAD7A33C4E6684AF7BA89E595165" name="verdict">
+			<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="EB16FF5B6A254775BA642E79707D3341" type="1">
+		<field_ref uuid="8DF7CBF026D943A98904E2A5B55A0124" name="ID">
+			<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="EB548EEBFCDD4AC79239505F5E151E36" type="1">
+		<field_ref uuid="776C403DAEEA44238721B9A027EAB301" name="ID">
+			<table_ref uuid="EDE59E4FEF3A42B69046277957895251" name="DuplicatePair"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="F273E39B580B4D34BF6465318649652F" type="1">
+		<field_ref uuid="FCB7EE4D54A2434CB63779F8787E4E92" name="text">
+			<table_ref uuid="9BC702D781DC486982E11C0A34F74A5E" name="QueryVector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="F32D66E36C1B4B8A928174ED40F59693" type="1">
+		<field_ref uuid="9FB146D00CCA4CD28B80CBBF2A7021A3" name="ID">
+			<table_ref uuid="9BC702D781DC486982E11C0A34F74A5E" name="QueryVector"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="F43FA722660B4AD9A8E88A1BF6A74587" type="1">
+		<field_ref uuid="AD104371C1164219AAC860019E7EF78B" name="ID">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="F7D8CF1BE95044B689D16547E9BE50E8" type="1">
+		<field_ref uuid="9DC69384E5FE4F9AB103145E8F23FF66" name="ID">
+			<table_ref uuid="7400A8DC8D4245D6A714E8FB8D5CB133" name="SupplierFile"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

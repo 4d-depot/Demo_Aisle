@@ -1,0 +1,20 @@
+{
+	"forceLogin": true,
+	"restrictedByDefault": false,
+	"permissions": {
+		"allowed": [
+			{
+				"applyTo": "ds",
+				"type": "datastore"
+			}
+		]
+	},
+	"privileges": [
+		{
+			"id": "aisleCatalogTeam",
+			"privilege": "catalogTeam",
+			"includes": []
+		}
+	],
+	"roles": []
+}

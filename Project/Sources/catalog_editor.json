@@ -1,0 +1,116 @@
+{
+	"tables": {
+		"SupplierLine": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 40,
+				"top": 781,
+				"width": 120,
+				"height": 167.33203125
+			},
+			"displayable_fields_count": 6,
+			"fields_ordering": 1
+		},
+		"SupplierFile": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 440,
+				"top": 534,
+				"width": 120,
+				"height": 167.33203125
+			},
+			"displayable_fields_count": 6,
+			"fields_ordering": 1
+		},
+		"DuplicatePair": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 40,
+				"top": 534,
+				"width": 120,
+				"height": 167.33203125
+			},
+			"displayable_fields_count": 6,
+			"fields_ordering": 1
+		},
+		"QueryVector": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 561.95016479492,
+				"top": 472.9450378418,
+				"width": 127.01663208008,
+				"height": 135.48773193359
+			},
+			"displayable_fields_count": 4,
+			"fields_ordering": 1
+		},
+		"Store": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 312.31893920898,
+				"top": 120.66201782227,
+				"width": 111.76336669922,
+				"height": 142.52862548828
+			},
+			"displayable_fields_count": 4,
+			"fields_ordering": 1
+		},
+		"StagedProduct": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 507.53173828125,
+				"top": 0,
+				"width": 168.71142578125,
+				"height": 371.16897583008
+			},
+			"displayable_fields_count": 15,
+			"fields_ordering": 1
+		},
+		"Product": {
+			"color": {
+				"red": 255,
+				"green": 255,
+				"blue": 255,
+				"alpha": 0
+			},
+			"coordinates": {
+				"left": 49.65966796875,
+				"top": 0,
+				"width": 181.57376098633,
+				"height": 373.09115600586
+			},
+			"displayable_fields_count": 15,
+			"fields_ordering": 1
+		}
+	}
+}

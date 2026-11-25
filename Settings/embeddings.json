@@ -1,0 +1,19 @@
+{
+	"batchSize": 500,
+	"definitions": [
+		{
+			"dataclassName": "StagedProduct",
+			"vectorName": "embedding",
+			"modelAlias": "embedding",
+			"phrase": "{name}. {brand}. {mainCategory}. {categories}. {ingredients}",
+			"autoInvalidate": false
+		},
+		{
+			"dataclassName": "SupplierLine",
+			"vectorName": "embedding",
+			"modelAlias": "embedding",
+			"phrase": "{name}. {brand}. {mainCategory}. {categories}. {ingredients}",
+			"autoInvalidate": false
+		}
+	]
+}

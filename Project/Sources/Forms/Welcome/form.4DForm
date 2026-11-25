@@ -1,0 +1,330 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Aisle",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 230,
+					"height": 500,
+					"fill": "#6D5AE6",
+					"stroke": "transparent",
+					"borderRadius": 0
+				},
+				"logo": {
+					"type": "picture",
+					"left": 28,
+					"top": 32,
+					"width": 44,
+					"height": 32,
+					"picture": "/RESOURCES/Images/4d-mark-white.png",
+					"pictureFormat": "scaled"
+				},
+				"appName": {
+					"type": "text",
+					"text": "Aisle",
+					"left": 82,
+					"top": 34,
+					"width": 120,
+					"height": 30,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 23,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"textAlign": "left"
+				},
+				"leaves": {
+					"type": "picture",
+					"left": -6,
+					"top": 322,
+					"width": 166,
+					"height": 180,
+					"picture": "/RESOURCES/Images/leaves.svg",
+					"pictureFormat": "scaled"
+				},
+				"page": {
+					"type": "rectangle",
+					"left": 230,
+					"top": 0,
+					"width": 550,
+					"height": 500,
+					"fill": "#F7F7FB",
+					"stroke": "transparent",
+					"borderRadius": 0
+				},
+				"line1": {
+					"type": "text",
+					"text": "Find products by",
+					"left": 268,
+					"top": 44,
+					"width": 470,
+					"height": 34,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 26,
+					"fontWeight": "bold",
+					"stroke": "#121826",
+					"textAlign": "left"
+				},
+				"line2": {
+					"type": "text",
+					"text": "what they are,",
+					"left": 268,
+					"top": 78,
+					"width": 470,
+					"height": 34,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 26,
+					"fontWeight": "bold",
+					"stroke": "#6D5AE6",
+					"textAlign": "left"
+				},
+				"line3": {
+					"type": "text",
+					"text": "not what they're called.",
+					"left": 268,
+					"top": 112,
+					"width": 470,
+					"height": 34,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 26,
+					"fontWeight": "bold",
+					"stroke": "#121826",
+					"textAlign": "left"
+				},
+				"about": {
+					"type": "text",
+					"text": "A retail catalog of real Open Food Facts products. Every search runs with the 4D vector index and as a full scan, so you see what the index changes.",
+					"left": 268,
+					"top": 160,
+					"width": 470,
+					"height": 40,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"stroke": "#535C70",
+					"textAlign": "left"
+				},
+				"catalogCard": {
+					"type": "rectangle",
+					"left": 268,
+					"top": 220,
+					"width": 148,
+					"height": 74,
+					"fill": "#FFFFFF",
+					"stroke": "#ECEAF5",
+					"borderRadius": 14
+				},
+				"catalogLabel": {
+					"type": "text",
+					"text": "Catalog",
+					"left": 282,
+					"top": 232,
+					"width": 120,
+					"height": 16,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"fontWeight": "normal",
+					"stroke": "#535C70",
+					"textAlign": "left"
+				},
+				"catalogValue": {
+					"type": "input",
+					"dataSource": "Form.catalog",
+					"left": 280,
+					"top": 252,
+					"width": 128,
+					"height": 26,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 17,
+					"fontWeight": "bold",
+					"stroke": "#121826"
+				},
+				"indexCard": {
+					"type": "rectangle",
+					"left": 428,
+					"top": 220,
+					"width": 148,
+					"height": 74,
+					"fill": "#FFFFFF",
+					"stroke": "#ECEAF5",
+					"borderRadius": 14
+				},
+				"indexLabel": {
+					"type": "text",
+					"text": "Vector index",
+					"left": 442,
+					"top": 232,
+					"width": 120,
+					"height": 16,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"fontWeight": "normal",
+					"stroke": "#535C70",
+					"textAlign": "left"
+				},
+				"indexValue": {
+					"type": "input",
+					"dataSource": "Form.index",
+					"left": 440,
+					"top": 252,
+					"width": 128,
+					"height": 26,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 17,
+					"fontWeight": "bold",
+					"stroke": "#121826"
+				},
+				"aiKeyCard": {
+					"type": "rectangle",
+					"left": 588,
+					"top": 220,
+					"width": 148,
+					"height": 74,
+					"fill": "#FFFFFF",
+					"stroke": "#ECEAF5",
+					"borderRadius": 14
+				},
+				"aiKeyLabel": {
+					"type": "text",
+					"text": "OpenAI key",
+					"left": 602,
+					"top": 232,
+					"width": 120,
+					"height": 16,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"fontWeight": "normal",
+					"stroke": "#535C70",
+					"textAlign": "left"
+				},
+				"aiKeyValue": {
+					"type": "input",
+					"dataSource": "Form.aiKey",
+					"left": 600,
+					"top": 252,
+					"width": 128,
+					"height": 26,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 17,
+					"fontWeight": "bold",
+					"stroke": "#121826"
+				},
+				"keyHelp": {
+					"type": "text",
+					"text": "To search by meaning, add your OpenAI API key in Settings > AI, with a model alias named \"embedding\" for text-embedding-3-small. Browsing works without it.",
+					"left": 268,
+					"top": 306,
+					"width": 470,
+					"height": 32,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"fontWeight": "normal",
+					"stroke": "#8A5300",
+					"textAlign": "left"
+				},
+				"openAppBack": {
+					"type": "rectangle",
+					"left": 268,
+					"top": 356,
+					"width": 150,
+					"height": 40,
+					"fill": "#6D5AE6",
+					"stroke": "transparent",
+					"borderRadius": 12
+				},
+				"openApp": {
+					"type": "button",
+					"style": "custom",
+					"text": "Open Aisle",
+					"left": 268,
+					"top": 356,
+					"width": 150,
+					"height": 40,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 14,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"method": "ObjectMethods/openApp.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"openStudioBack": {
+					"type": "rectangle",
+					"left": 430,
+					"top": 356,
+					"width": 180,
+					"height": 40,
+					"fill": "#FFFFFF",
+					"stroke": "#CBD3E0",
+					"borderRadius": 12
+				},
+				"openStudio": {
+					"type": "button",
+					"style": "custom",
+					"text": "Open Qodly Studio",
+					"left": 430,
+					"top": 356,
+					"width": 180,
+					"height": 40,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 14,
+					"fontWeight": "bold",
+					"stroke": "#121826",
+					"method": "ObjectMethods/openStudio.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"credit": {
+					"type": "text",
+					"text": "Data: Open Food Facts (ODbL, CC BY-SA). Built with 4D 21 R5 and 4D Qodly Pro.",
+					"left": 268,
+					"top": 452,
+					"width": 470,
+					"height": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"fontWeight": "normal",
+					"stroke": "#8790A3",
+					"textAlign": "left"
+				}
+			}
+		}
+	],
+	"geometryStamp": 1
+}
