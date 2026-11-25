@@ -953,7 +953,7 @@
 				"classNames": [
 					"ai-search"
 				],
-				"placeholder": "Search the catalog, or click to pick a ready search",
+				"placeholder": "Search the catalog, or click to pick a vectorized search",
 				"label": "",
 				"labelPosition": "hidden",
 				"style": {}
@@ -1000,7 +1000,7 @@
 				"className": "fd-input w-full",
 				"type": "text",
 				"dataType": "string",
-				"placeholder": "Search the catalog, or click to pick a ready search",
+				"placeholder": "Search the catalog, or click to pick a vectorized search",
 				"moveable": false,
 				"readonly": false,
 				"datasource": "words",
@@ -16657,7 +16657,7 @@
 						"type": "paragraph",
 						"children": [
 							{
-								"text": "Ready searches · already vectorized, no API key needed"
+								"text": "Vectorized searches · no API key needed"
 							}
 						]
 					}
