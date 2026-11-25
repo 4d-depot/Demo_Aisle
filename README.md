@@ -44,7 +44,7 @@ The interface is built with 4D Qodly Pro.
 ### Play with the demo
 
 * **Warm it up first:** the first searches after you open the app run slower. Run each search two or three times.
-* **Search:** try "milk for someone who can't digest lactose", "gluten free pasta for kids", "sparkling mineral water in a glass bottle", "vegan alternative to cheese" or "something sweet for a diabetic". The **Vector search performance** panel on the right shows both times and the speedup.
+* **Search:** click the search box and pick a ready search, or type your own words. Ready searches are already vectorized, so they work without an API key. The **Vector search performance** panel on the right shows both times and the speedup.
 * **Substitutes:** open a product to see what could replace it.
 * **Suppliers:** pick a price list and click **Match to the catalog**.
 * **Duplicates:** pick a category, click **Check for duplicates**, then mark each pair as the same product or not.

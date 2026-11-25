@@ -918,7 +918,8 @@
 				"r88OXiUpRI",
 				"v69mTf5Obh",
 				"16QUW8HXJU",
-				"DI9ufkXQ_x"
+				"DI9ufkXQ_x",
+				"F9XKdjNbeP"
 			],
 			"linkedNodes": {}
 		},
@@ -952,7 +953,7 @@
 				"classNames": [
 					"ai-search"
 				],
-				"placeholder": "Search the catalog, like \"crunchy snack for a school lunchbox\"",
+				"placeholder": "Search the catalog, or click to pick a ready search",
 				"label": "",
 				"labelPosition": "hidden",
 				"style": {}
@@ -999,7 +1000,7 @@
 				"className": "fd-input w-full",
 				"type": "text",
 				"dataType": "string",
-				"placeholder": "Search the catalog, like \"crunchy snack for a school lunchbox\"",
+				"placeholder": "Search the catalog, or click to pick a ready search",
 				"moveable": false,
 				"readonly": false,
 				"datasource": "words",
@@ -16610,6 +16611,711 @@
 			"displayName": "Text",
 			"custom": {},
 			"parent": "1mlEIctW3z",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"F9XKdjNbeP": {
+			"type": {
+				"resolvedName": "StyleBox"
+			},
+			"isCanvas": true,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-suggest"
+				],
+				"style": {}
+			},
+			"displayName": "Stylebox",
+			"custom": {},
+			"parent": "kqU9pklDCn",
+			"hidden": false,
+			"nodes": [
+				"jIJdjTycyU",
+				"iNEI2tB1W4",
+				"2qIr4R51mX",
+				"QzGZ4dyl95",
+				"5dppQDCnJq",
+				"wQt2VUFna3",
+				"1e8VedG9xh"
+			],
+			"linkedNodes": {}
+		},
+		"jIJdjTycyU": {
+			"type": {
+				"resolvedName": "Text"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-suggest-title"
+				],
+				"doc": [
+					{
+						"type": "paragraph",
+						"children": [
+							{
+								"text": "Ready searches · already vectorized, no API key needed"
+							}
+						]
+					}
+				],
+				"datasource": "",
+				"style": {}
+			},
+			"displayName": "Text",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"iNEI2tB1W4": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "SyTicuWFZyT90kNWv44fmr",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "crunchy snack for a school lunchbox",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "5Axfjl1950Jpt9mMwY7023",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "lrviAvY8vQemB0jyZaW2o6"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "Y1j4msP7gv0mQScJytex2Y"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "NrnPA6j3l8fbYeiqlNeiIm"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "o7TxTftI4Fa4pPCuNewJJt"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Crunchy snack for a school lunchbox",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "8iVF04eTSe"
+			}
+		},
+		"8iVF04eTSe": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "iNEI2tB1W4",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"2qIr4R51mX": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "B5oxL4Hi8PQ8g5wTLs679n",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "milk for someone who can't digest lactose",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "Pkfd1QcT2RGTwAvzR1fejr",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "7olcqYD5jEg6mX2CtucxZ0"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "H1OGFYf90BoZv8x15nADBz"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "u22OIqCXEzFQOvfnCrevJL"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "Z2Ifnseky6CSUhjC6Cvg4T"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Milk for someone who can't digest lactose",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "DE3lqzEncK"
+			}
+		},
+		"DE3lqzEncK": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "2qIr4R51mX",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"QzGZ4dyl95": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "AQUKasMdl9E9g5IcBroDGL",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "gluten free pasta for kids",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "EbIZTfH7R8dNRu7UvTTWbP",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "pzfC6WyO1V9oddn85UKVhg"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "HxSQyRCP1YF8ZPXj79pjYZ"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "TpojFfQ4aS6zJZKeznruuj"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "4xiYYrf4Xuwq3E17qXQcs5"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Gluten free pasta for kids",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "xt7UY1M8Ar"
+			}
+		},
+		"xt7UY1M8Ar": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "QzGZ4dyl95",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"5dppQDCnJq": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "VERTf4cjdMGO5Jp4XjJIV8",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "sparkling mineral water in a glass bottle",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "dFzT9Wt857KXXcLoUWJt1l",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "nCH4GCP7DVOyduQZKnXant"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "VNO4y4j8ActoDwPtX6BcIt"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "K6vqszc4cWGx9Q1SKLn17c"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "3x2rfbbRwB2tszIDKzy9Jq"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Sparkling mineral water in a glass bottle",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "RYXAdXDtb7"
+			}
+		},
+		"RYXAdXDtb7": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "5dppQDCnJq",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"wQt2VUFna3": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "nSUnujtIEZrc5QwC9ixGxZ",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "vegan alternative to cheese",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "JbMhS9OzjOEspzQSrbIfU9",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "opA2noEF9hwZG76ndxNDlK"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "PEWlYPvsg8Wnsl1jgeDArI"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "XhhqliIumUdBJ03wCYEEIf"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "4EcOjfN7WHaPJaVyn4DEHw"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Vegan alternative to cheese",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "ykLKZRdFPx"
+			}
+		},
+		"ykLKZRdFPx": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "wQt2VUFna3",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"1e8VedG9xh": {
+			"type": {
+				"resolvedName": "Button"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [
+					{
+						"type": "simple-action",
+						"id": "0iBeMjgtyrGhhLerE3WA3m",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "words",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "something sweet for a diabetic",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "kJvrsBi1eVhB6NziB0TaRI",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "59L4UtTYcstm1q5sjF2sq8"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "MjE3fVUTttCfdus3cJOtKo"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "9MqSHfiRewAhluDZKafkqn"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "LtFbjLO4tcqlQ8SnukOuWO"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				],
+				"text": "Something sweet for a diabetic",
+				"classNames": [
+					"ai-suggest-item"
+				],
+				"iconPosition": "left",
+				"style": {}
+			},
+			"displayName": "Button",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {
+				"icon": "xS5yLASayQ"
+			}
+		},
+		"xS5yLASayQ": {
+			"type": {
+				"resolvedName": "Icon"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [],
+				"icon": "fa-solid fa-wand-magic-sparkles",
+				"style": {}
+			},
+			"displayName": "Icon",
+			"custom": {},
+			"parent": "1e8VedG9xh",
 			"hidden": false,
 			"nodes": [],
 			"linkedNodes": {}
