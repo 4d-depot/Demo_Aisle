@@ -173,11 +173,6 @@
 			<table_ref uuid="5E1B6874E29F4C59A2C245C4AE6472EA" name="StagedProduct"/>
 		</field_ref>
 	</index>
-	<index kind="regular" name="embedding_cosine" uuid="2AA377308D4A4551983C66159C8EC865" type="20">
-		<field_ref uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" name="embedding">
-			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
-		</field_ref>
-	</index>
 	<index kind="regular" unique_keys="true" uuid="6943F8CED21A474AB9E2FBDD0AFBF2C4" type="1">
 		<field_ref uuid="006568BFC08F43178123209E1AC62B4D" name="ID">
 			<table_ref uuid="5E1B6874E29F4C59A2C245C4AE6472EA" name="StagedProduct"/>
@@ -221,6 +216,11 @@
 	<index kind="regular" uuid="99DD81B92B964C62963D1EEA9823679D" type="3">
 		<field_ref uuid="0E3268A017E040EAB3BBF70CBC0F9F12" name="file_ID">
 			<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
+		</field_ref>
+	</index>
+	<index kind="regular" name="embedding_cosine" uuid="9EE46399422E48A086CA821AA4104837" type="20">
+		<field_ref uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" name="embedding">
+			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
 		</field_ref>
 	</index>
 	<index kind="regular" uuid="B17A64C7ED934BB1A46DF2EA5E24A842" type="3">
