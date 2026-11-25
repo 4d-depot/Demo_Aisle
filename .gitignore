@@ -19,3 +19,6 @@ Project/Sources/AIProviders.json
 
 # System files
 .DS_Store
+
+# Default 4D web root, not used by the app
+WebFolder/
