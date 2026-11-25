@@ -52,3 +52,7 @@ The interface is built with 4D Qodly Pro.
 * **Timing:** run Suppliers and Duplicates before growing the catalog. At 50,000 products each takes under a minute. At 500,000, matching a price list takes about five minutes, and a duplicate check on a large category like Biscuits can take an hour or more.
 
 Choose **Design > Qodly Studio…** to see how the pages are built, and **Mode > Return to Design Mode** to view the code.
+
+## A note on the numbers
+
+Results depend on your data and hardware: CPU, disk speed and cache size. When the cache holds every record, vectors included, the index is "only" about 6 to 7.5× faster than scanning them in memory. Most applications, especially with today's RAM prices, cache the index and only part of the records, and there the index is 40 to 60× faster.
