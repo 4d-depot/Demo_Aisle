@@ -2,7 +2,7 @@
 
 See what the vector index changes on a retail catalog of 500,000 real products, with [4D AIKit](https://developer.4d.com/docs/aikit/overview), [4D.Vector](https://developer.4d.com/docs/API/VectorClass), [ORDA vector queries](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity) and [vector indexing](https://developer.4d.com/docs/commands/create-index) (4D 21 R5).
 
-Every search runs both ways on the same data: the indexed search first, so its results appear right away, then the full scan, timed on its own. At 500,000 products on a busy 4D Server: about a third of a second instead of 14 seconds, with the same results.
+Every search runs both ways on the same data, once with the vector index and once as a full scan. At 500,000 products on a busy 4D Server: about a third of a second instead of 14 seconds, with the same results.
 
 > **Get the data first:** [Data.zip](https://github.com/4d-depot/Demo_Aisle/releases/latest/download/Data.zip) (906 MB) holds all 500,000 products, already vectorized. The catalog starts with 50,000 and grows from **Under the hood**. Unzip it next to `Project`.
 
@@ -44,7 +44,7 @@ The interface is built with 4D Qodly Pro.
 ### Play with the demo
 
 * **Warm it up first:** the first searches after you open the app run slower. Run each search two or three times.
-* **Search:** click the search box and pick a vectorized search, or type your own words. Vectorized searches work without an API key. Switch between **Lenient 0.45** (close in meaning, for typed searches) and **Strict 0.97** (near-identical only, for exact matches); the Strict examples search a full product description. Results appear as soon as the index answers. The **Vector search performance** panel on the right then shows the full scan's time and the speedup when it finishes.
+* **Search:** click the search box and pick a vectorized search, or type your own words. Vectorized searches work without an API key. Switch between **Lenient 0.45** (close in meaning, for typed searches) and **Strict 0.97** (near-identical only, for exact matches); the Strict examples search a full product description. The **Vector search performance** panel on the right shows both times and the speedup.
 * **Substitutes:** open a product to see what could replace it.
 * **Suppliers:** pick a price list and click **Match to the catalog**.
 * **Duplicates:** pick a category, click **Check for duplicates**, then mark each pair as the same product or not.
