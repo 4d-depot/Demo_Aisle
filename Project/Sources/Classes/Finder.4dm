@@ -5,13 +5,15 @@ property levels : Object
 property topCount : Integer
 
 singleton Class constructor()
-	This.levels:={search: 0.45; similar: 0.75; supplierMatch: 0.85; duplicate: 0.97}
+	This.levels:={search: 0.45; strictSearch: 0.97; similar: 0.75; supplierMatch: 0.85; duplicate: 0.97}
 	This.topCount:=24
 
 // Products that mean what the words say. The words are embedded once, then served from QueryVector.
-Function searchText($text : Text; $criteria : Object; $method : Text) : Object
+// $threshold: "strict" keeps only near-identical matches (the duplicate level); anything else is the normal search level.
+Function searchText($text : Text; $criteria : Object; $method : Text; $threshold : Text) : Object
 	var $query : Object:=ds.QueryVector.vectorOf($text)
-	var $result : Object:=This.run("search"; $query.vector; This.levels.search; cs.ProductFilter.new($criteria); $method; Null)
+	var $level : Real:=($threshold="strict") ? This.levels.strictSearch : This.levels.search
+	var $result : Object:=This.run("search"; $query.vector; $level; cs.ProductFilter.new($criteria); $method; Null)
 	$result.embedding:={ms: $query.ms; cached: $query.cached}
 	return $result
 
@@ -24,20 +26,104 @@ Function run($action : Text; $vector : 4D.Vector; $level : Real; $filter : cs.Pr
 	var $context : Object:={action: $action; level: $level; filters: $filter.summary; \
 		catalogSize: ds.Product.all().length; candidates: $filter.candidates(); pairID: Generate UUID}
 	var $result : Object:=OB Copy($context)
-	If ($method="compare")
-		var $unindexed : Object:=This._find("unindexed"; $vector; $level; $filter; $exclude)
-		var $indexed : Object:=This._find("indexed"; $vector; $level; $filter; $exclude)
-		var $inCommon : Real:=($unindexed.top.length=0) ? 100 : Round($indexed.top.and($unindexed.top).length/$unindexed.top.length*100; 1)
-		$result.unindexed:=This._timed($unindexed)
-		$result.indexed:=This._timed($indexed)
-		$result.topInCommon:=$inCommon
-		$result.speedup:=($indexed.ms=0) ? Null : Round($unindexed.ms/$indexed.ms; 1)
-		$result.products:=This.rows($indexed.top; $vector)
-	Else
-		var $run : Object:=This._find($method; $vector; $level; $filter; $exclude)
-		$result[$method]:=This._timed($run)
-		$result.products:=This.rows($run.top; $vector)
+	Case of
+		: ($method="compare") && ($action#"search")  // substitutes: both ways, one after the other, in one answer
+			var $unindexed : Object:=This._find("unindexed"; $vector; $level; $filter; $exclude)
+			var $both : Object:=This._find("indexed"; $vector; $level; $filter; $exclude)
+			$result.unindexed:=This._timed($unindexed)
+			$result.indexed:=This._timed($both)
+			$result.topInCommon:=($unindexed.top.length=0) ? 100 : Round($both.top.and($unindexed.top).length/$unindexed.top.length*100; 1)
+			$result.speedup:=($both.ms=0) ? Null : Round($unindexed.ms/$both.ms; 1)
+			$result.products:=This.rows($both.top; $vector)
+		: ($method="compare")
+			// Search: the indexed search runs first, then the full scan starts in a worker, so each one is timed
+			// alone. The page shows the indexed answer right away, then asks Product.finishScan for the scan time.
+			This._openScan($context.pairID)
+			var $indexed : Object:=This._find("indexed"; $vector; $level; $filter; $exclude)
+			$result.indexed:=This._timed($indexed)
+			This._keepIndexed($context.pairID; $indexed; $result.indexed.cold)
+			$result.pending:=True
+			$result.products:=This.rows($indexed.top; $vector)
+			This._startScan($context.pairID; $vector; $level; $filter; $exclude)  // last, so the answer is ready first
+		Else
+			var $run : Object:=This._find($method; $vector; $level; $filter; $exclude)
+			$result[$method]:=This._timed($run)
+			$result.products:=This.rows($run.top; $vector)
+	End case
+	return $result
+
+// ---------- the full scan of a comparison, started in a worker once the indexed search has answered ----------
+// Storage.scans holds the latest comparison only: {latest: pairID; <pairID>: {done; ms; results; top; indexedMs; indexedTop; indexedCold}}
+
+Function _openScan($pair : Text)
+	Use (Storage)
+		Storage.scans:=New shared object("latest"; $pair)  // a newer search replaces the older one
+	End use
+	Use (Storage.scans)
+		Storage.scans[$pair]:=New shared object("done"; False)
+	End use
+
+Function _startScan($pair : Text; $vector : 4D.Vector; $level : Real; $filter : cs.ProductFilter; $exclude : cs.ProductEntity)
+	CALL WORKER("Aisle full scan"; Formula(cs.Finder.me._scanInWorker($1; $2; $3; $4; $5; $6)); \
+		$pair; $vector.toCollection(); $level; $filter.where; $filter.parameters; ($exclude=Null) ? 0 : $exclude.ID)
+
+// Runs in the "Aisle full scan" worker; skipped when a newer search replaced this one before it started
+Function _scanInWorker($pair : Text; $values : Collection; $level : Real; $where : Text; $parameters : Object; $excludeID : Integer)
+	If (Storage.scans=Null) || (Storage.scans.latest#$pair)
+		return
 	End if
+	var $exclude : cs.ProductEntity:=($excludeID=0) ? Null : ds.Product.get($excludeID)
+	var $run : Object:=This._find("unindexed"; 4D.Vector.new($values); $level; {where: $where; parameters: $parameters}; $exclude)
+	var $ids : Collection:=$run.top.toCollection("ID").extract("ID")
+	var $scans : Object:=Storage.scans
+	Use ($scans)
+		If ($scans[$pair]#Null)  // still the latest search
+			$scans[$pair].ms:=$run.ms
+			$scans[$pair].results:=$run.results
+			$scans[$pair].top:=$ids.copy(ck shared; $scans)
+			$scans[$pair].done:=True
+		End if
+	End use
+
+Function _keepIndexed($pair : Text; $indexed : Object; $cold : Boolean)
+	var $ids : Collection:=$indexed.top.toCollection("ID").extract("ID")
+	var $scans : Object:=Storage.scans
+	Use ($scans)
+		If ($scans[$pair]#Null)  // still the latest search
+			$scans[$pair].indexedMs:=$indexed.ms
+			$scans[$pair].indexedTop:=$ids.copy(ck shared; $scans)
+			$scans[$pair].indexedCold:=$cold
+		End if
+	End use
+
+// Waits for the full scan of comparison $pair (10 minutes at most) and returns it as a Finder result,
+// or Null when a newer search replaced it
+Function finishScan($pair : Text) : Object
+	var $t0 : Integer:=Milliseconds
+	While (True)
+		If (Storage.scans=Null) || (Storage.scans.latest#$pair) || (Storage.scans[$pair]=Null)
+			return Null
+		End if
+		If (Storage.scans[$pair].done) || ((Milliseconds-$t0)>600000)
+			break
+		End if
+		DELAY PROCESS(Current process; 15)  // a quarter of a second
+	End while
+	var $scan : Object:=Storage.scans[$pair]
+	If (Not($scan.done))
+		return Null
+	End if
+	var $common : Integer
+	var $ID : Integer
+	var $indexedTop : Collection:=($scan.indexedTop=Null) ? [] : $scan.indexedTop
+	For each ($ID; $scan.top)
+		$common+=Num($indexedTop.indexOf($ID)>=0)
+	End for each
+	var $result : Object:={pairID: $pair}
+	$result.unindexed:=This._timed({method: "unindexed"; ms: $scan.ms; results: $scan.results})
+	$result.indexed:={ms: $scan.indexedMs; cold: $scan.indexedCold}
+	$result.topInCommon:=($scan.top.length=0) ? 100 : Round($common/$scan.top.length*100; 1)
+	$result.speedup:=($scan.indexedMs=0) ? Null : Round($scan.ms/$scan.indexedMs; 1)
 	return $result
 
 // The single closest product above $level, timed; used by the duplicate check and supplier matching
@@ -83,7 +169,7 @@ Function trend() : Collection
 	return $rows
 
 // The measured query: only the field differs between the two methods
-Function _find($method : Text; $vector : 4D.Vector; $level : Real; $filter : cs.ProductFilter; $exclude : cs.ProductEntity) : Object
+Function _find($method : Text; $vector : 4D.Vector; $level : Real; $filter : Object; $exclude : cs.ProductEntity) : Object  // $filter: a ProductFilter, or {where; parameters}
 	var $field : Text:=($method="indexed") ? "embedding" : "embeddingUnindexed"
 	var $parameters : Object:=OB Copy($filter.parameters)
 	$parameters.vector:={vector: $vector; metric: mk cosine; threshold: $level}

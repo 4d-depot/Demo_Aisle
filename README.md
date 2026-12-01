@@ -2,9 +2,9 @@
 
 See what the vector index changes on a retail catalog of 500,000 real products, with [4D AIKit](https://developer.4d.com/docs/aikit/overview), [4D.Vector](https://developer.4d.com/docs/API/VectorClass), [ORDA vector queries](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity) and [vector indexing](https://developer.4d.com/docs/commands/create-index) (4D 21 R5).
 
-Every search runs twice on the same data, once with the vector index and once as a full scan. At 500,000 products: under half a second instead of about 17 seconds, with the same results.
+Every search runs both ways on the same data: the indexed search first, so its results appear right away, then the full scan, timed on its own. At 500,000 products on a busy 4D Server: about a third of a second instead of 14 seconds, with the same results.
 
-> **Get the data first:** [Data.zip](https://github.com/4d-depot/Demo_Aisle/releases/latest/download/Data.zip) (906 MB) holds all 500,000 products, already vectorized. Unzip it next to `Project`.
+> **Get the data first:** [Data.zip](https://github.com/4d-depot/Demo_Aisle/releases/latest/download/Data.zip) (906 MB) holds all 500,000 products, already vectorized. The catalog starts with 50,000 and grows from **Under the hood**. Unzip it next to `Project`.
 
 What the demo measures, with and without the index:
 
@@ -16,7 +16,7 @@ What the demo measures, with and without the index:
 
 The interface is built with 4D Qodly Pro.
 
-> Products come from [Open Food Facts](https://world.openfoodfacts.org) (database: ODbL 1.0, contents: DbCL 1.0, images: CC BY-SA). Stores and stock levels are fictional.
+> Products come from [Open Food Facts](https://world.openfoodfacts.org) (database: ODbL 1.0, contents: DbCL 1.0, images: CC BY-SA). Data.zip is derived from Open Food Facts and offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1.0/). Stores and stock levels are fictional.
 
 ## Installing and Using a 4D Project
 
@@ -44,7 +44,7 @@ The interface is built with 4D Qodly Pro.
 ### Play with the demo
 
 * **Warm it up first:** the first searches after you open the app run slower. Run each search two or three times.
-* **Search:** click the search box and pick a vectorized search, or type your own words. Vectorized searches work without an API key. The **Vector search performance** panel on the right shows both times and the speedup.
+* **Search:** click the search box and pick a vectorized search, or type your own words. Vectorized searches work without an API key. Switch between **Lenient 0.45** (close in meaning, for typed searches) and **Strict 0.97** (near-identical only, for exact matches); the Strict examples search a full product description. Results appear as soon as the index answers. The **Vector search performance** panel on the right then shows the full scan's time and the speedup when it finishes.
 * **Substitutes:** open a product to see what could replace it.
 * **Suppliers:** pick a price list and click **Match to the catalog**.
 * **Duplicates:** pick a category, click **Check for duplicates**, then mark each pair as the same product or not.
@@ -55,4 +55,6 @@ Choose **Design > Qodly Studio…** to see how the pages are built, and **Mode >
 
 ## A note on the numbers
 
-Results depend on your data and hardware: CPU, disk speed and cache size. When the cache holds every record, vectors included, the index is "only" about 6 to 7.5× faster than scanning them in memory. Most applications, especially with today's RAM prices, cache the index and only part of the records, and there the index is 40 to 60× faster.
+The figures above come from 4D Server on a MacBook Pro (6-core Intel Core i7, 16 GB of RAM, 4 GB of cache) with five simulated users working at the same time: three searching, one browsing filtered pages, one running reports. At each catalog size the index was built fresh, and each figure is the run closest to the middle of 10 measured runs. At 500,000 products, a search in the user's own words went from 14.2 s to 0.33 s (43×), and an exact-match search from 13.7 s to 40 ms (343×).
+
+Your times depend on your data, hardware, cache size and server load, so read the gain, not the seconds.

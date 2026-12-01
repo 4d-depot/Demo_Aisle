@@ -60,14 +60,50 @@ Function vectorIndexMB() : Integer
 // Typed words: a search by meaning with the page's filters, measured ($engine: "indexed", "unindexed" or "compare").
 // No words: the filtered catalog page by page. $form.sort: "" (closest match, or most scanned when browsing),
 // "nutri" (best Nutri-Score first) or "stores" (most stores first). $page: a number, or text from a hard-coded parameter.
-exposed Function search($text : Text; $form : Object; $engine : Text; $page : Variant) : Object
+// $threshold: "limited" (0.45, the default) or "strict" (0.97, near-identical matches only).
+exposed Function search($text : Text; $form : Object; $engine : Text; $page : Variant; $threshold : Text) : Object
+	// Picking an example sets the threshold and searches, so the page can send the same search twice at once.
+	// The second call waits for the first one and returns its report instead of running the search again.
+	var $key : Text:=JSON Stringify([$text; $form; $engine; String($page); $threshold])
+	var $repeat : Boolean:=False
+	If (Storage.lastSearch=Null)
+		Use (Storage)
+			Storage.lastSearch:=New shared object("key"; ""; "at"; 0; "report"; "")
+		End use
+	End if
+	Use (Storage.lastSearch)
+		$repeat:=(Storage.lastSearch.key=$key) && (Abs(Milliseconds-Storage.lastSearch.at)<3000)
+		If (Not($repeat))
+			Storage.lastSearch.key:=$key
+			Storage.lastSearch.at:=Milliseconds
+			Storage.lastSearch.report:=""
+		End if
+	End use
+	If ($repeat)
+		var $t0 : Integer:=Milliseconds
+		While ((Milliseconds-$t0)<120000) && (Storage.lastSearch.key=$key)
+			If (Storage.lastSearch.report#"")
+				return JSON Parse(Storage.lastSearch.report)
+			End if
+			DELAY PROCESS(Current process; 6)
+		End while
+	End if
+	var $done : Object:=This._search($text; $form; $engine; $page; $threshold)
+	Use (Storage.lastSearch)
+		If (Storage.lastSearch.key=$key)
+			Storage.lastSearch.report:=JSON Stringify($done)
+		End if
+	End use
+	return $done
+
+Function _search($text : Text; $form : Object; $engine : Text; $page : Variant; $threshold : Text) : Object
 	var $criteria : Object:=This.criteriaFrom($form)
 	var $sort : Text:=($form=Null) ? "" : String($form.sort)
 	var $result : Object
 	If (Replace string($text; " "; "")="")
 		$result:=This._browse($criteria; $sort; ($page=Null) ? 1 : Num($page))
 	Else
-		$result:=cs.Finder.me.searchText($text; $criteria; $engine)
+		$result:=cs.Finder.me.searchText($text; $criteria; $engine; $threshold)
 		Case of
 			: ($sort="nutri")
 				$result.products:=$result.products.orderBy("nutriRank asc, match desc")
@@ -77,6 +113,7 @@ exposed Function search($text : Text; $form : Object; $engine : Text; $page : Va
 	End if
 	var $report : Object:=cs.RunReport.new($result).forPage()
 	$report.trend:=cs.Finder.me.trend()
+	This._keepReport($report)
 	return $report
 
 // One page of the filtered catalog, most scanned products first; nothing is searched, so nothing is measured
@@ -97,6 +134,40 @@ Function _browse($criteria : Object; $sort : Text; $page : Integer) : Object
 	$page:=($page<1) ? 1 : $page
 	return {total: $products.length; page: $page; pages: $pages; filters: $filter.summary; \
 		products: cs.Finder.me.rows($products.slice(($page-1)*$size; $page*$size); Null)}
+
+// ---------- the Full scan tile ----------
+// Every search event on the page chains finishScan after search. A comparison answers with the indexed result
+// first (pending); finishScan waits for its full scan, run at the same time, and returns the completed report.
+// Storage.lastReport keeps the latest report, so a call for an older search never puts that older search back.
+
+exposed Function finishScan($report : Object) : Object
+	If (($report=Null) || Not(Bool($report.pending)))
+		return $report
+	End if
+	var $result : Object:=cs.Finder.me.finishScan(String($report.pairID))
+	If ($result=Null)  // a newer search replaced this one
+		return ((Storage.lastReport=Null) || (Storage.lastReport.json="")) ? $report : JSON Parse(Storage.lastReport.json)
+	End if
+	var $format : cs.Format:=cs.Format.me
+	var $done : Object:=OB Copy($report)
+	$done.pending:=False
+	$done.measuring:=""
+	$done.scanTime:=$format.duration($result.unindexed.ms)
+	$done.speedup:=cs.RunReport.new($result)._speedup()
+	$done.agreement:=($result.topInCommon=100) ? "Same results both ways" : (String($result.topInCommon; "&xml")+"% of the top results in common")
+	$done.trend:=cs.Finder.me.trend()
+	This._keepReport($done)
+	return $done
+
+Function _keepReport($report : Object)
+	If (Storage.lastReport=Null)
+		Use (Storage)
+			Storage.lastReport:=New shared object("json"; "")
+		End use
+	End if
+	Use (Storage.lastReport)
+		Storage.lastReport.json:=JSON Stringify($report)
+	End use
 
 // The product a result card stands for
 exposed Function open($ID : Integer) : cs.ProductEntity

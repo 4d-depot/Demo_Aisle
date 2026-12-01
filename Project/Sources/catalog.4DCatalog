@@ -218,13 +218,13 @@
 			<table_ref uuid="7D556095BE5F494A9695B99B635AA4C2" name="SupplierLine"/>
 		</field_ref>
 	</index>
-	<index kind="regular" name="embedding_cosine" uuid="9EE46399422E48A086CA821AA4104837" type="20">
-		<field_ref uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" name="embedding">
+	<index kind="regular" uuid="B17A64C7ED934BB1A46DF2EA5E24A842" type="3">
+		<field_ref uuid="8AB35F1526504141AE40FA8B1A77D985" name="nutriScore">
 			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
 		</field_ref>
 	</index>
-	<index kind="regular" uuid="B17A64C7ED934BB1A46DF2EA5E24A842" type="3">
-		<field_ref uuid="8AB35F1526504141AE40FA8B1A77D985" name="nutriScore">
+	<index kind="regular" name="embedding_cosine" uuid="D5626BBF0CA841C492FE3A43AD1AF7F9" type="20">
+		<field_ref uuid="8CA1D0FF4AB04565A937DBE1DFB70B28" name="embedding">
 			<table_ref uuid="CC7D7E423D14424F99D9CF9D0E4DA8A3" name="Product"/>
 		</field_ref>
 	</index>

@@ -23,9 +23,12 @@ Function forPage() : Object
 
 	// measured times
 	$page.found:=$browsing ? "" : ("in "+$format.duration((($r.indexed#Null) ? $r.indexed : $r.unindexed).ms))
-	$page.scanTime:=($r.unindexed=Null) ? "—" : $format.duration($r.unindexed.ms)
+	$page.pending:=Bool($r.pending)  // the full scan of a comparison is still running: Product.finishScan reports it
+	$page.pairID:=String($r.pairID)
+	$page.measuring:=$page.pending ? "1" : ""  // read by the page's CSS: only the Full scan tile shows it is busy
+	$page.scanTime:=$page.pending ? "Measuring…" : (($r.unindexed=Null) ? "—" : $format.duration($r.unindexed.ms))
 	$page.indexTime:=($r.indexed=Null) ? "—" : $format.duration($r.indexed.ms)
-	$page.speedup:=This._speedup()
+	$page.speedup:=$page.pending ? "Full scan still running…" : This._speedup()
 	$page.agreement:=($r.speedup=Null) ? "" : (($r.topInCommon=100) ? "Same results both ways" : (String($r.topInCommon; "&xml")+"% of the top results in common"))
 
 	// the closest product: the insight line, the hero photos, "Explore similar products"

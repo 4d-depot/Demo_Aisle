@@ -50,6 +50,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "ZJHCusQJgEootUWgnSRH7W"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "3svOqGH7nxk5ASqMck2ODb"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onChange"
+						],
+						"id": "tH67WwXG9Fo8NngyWsB1jl",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "uQPe35wzYCYTXJAIyGeSNv"
 							}
 						],
 						"datasource": "",
@@ -158,6 +189,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "yRv24rYohfmuMEZNTX8RHM"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "uADswjK45GX8SFHko7ML1X"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onChange"
+						],
+						"id": "8DNNawagZVYDXYLRYaoKVc",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "rzgIZuqHQQZBSvlC87meWB"
 							}
 						],
 						"datasource": "",
@@ -346,6 +408,91 @@
 				"namespace": "",
 				"dataType": "object",
 				"initialValue": {}
+			},
+			{
+				"id": "threshold",
+				"type": "scalar",
+				"namespace": "",
+				"dataType": "string",
+				"initialValue": "limited",
+				"events": [
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onChange"
+						],
+						"id": "R8F3i3RpBE3nN8ZGK5PCkG",
+						"method": "ds.Product.search",
+						"params": [
+							{
+								"name": "text",
+								"type": "string",
+								"datasource": "words",
+								"id": "JEqlsQ1LBifPribqEcqW5H"
+							},
+							{
+								"name": "form",
+								"type": "object",
+								"datasource": "form",
+								"id": "YxCGrbTmGiLVoIYMx6A8Sa"
+							},
+							{
+								"name": "engine",
+								"type": "string",
+								"datasource": "engine",
+								"id": "nNkdqie2ckCDmXT2MADaVN"
+							},
+							{
+								"name": "page",
+								"type": "number",
+								"datasource": "",
+								"isHardCoded": true,
+								"hardCodedValue": "1",
+								"id": "FewxVgG6j5b8kJEaPUX0TN"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "aMrrvoryCbqIIK6e4faIGk"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onChange"
+						],
+						"id": "SmOBzJj9v3AeXpIKdBTQr2",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "auXuoMz5cX1O9FCqMuXowQ"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					}
+				]
 			}
 		],
 		"styles": [],
@@ -435,6 +582,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "RkIyDtFDBAM0gqEzpC3N8F"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "CpAVi6zPOuyZ9uaC2rVWQL"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"oninit"
+						],
+						"id": "yBay4gZ8wEMm89AZg7mdcs",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "b5Xm4420e2GFwx7mYT8fPq"
 							}
 						],
 						"datasource": "",
@@ -894,6 +1072,7 @@
 			"hidden": false,
 			"nodes": [
 				"kqU9pklDCn",
+				"thrnkAlNVX",
 				"FdchQjuQ-W"
 			],
 			"linkedNodes": {}
@@ -1075,6 +1254,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "yazKp2TesfGMKnXQVHE88Z"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "R8X7gCzCn0B1lv9m9E7OMP"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "89bqiWHwMk9XgV4HzxsaZP",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "eA3qkT0PhDNSryN57LAqx3"
 							}
 						],
 						"datasource": "",
@@ -1162,6 +1372,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "lps9r089EAm4FRVYnGlYNF"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "YvHghPgSyeLdNEQDibSyoT"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "uAxsa99v1YIDAMjKoVaYp7",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "9D4HwciIxawm3qyUlFKiLJ"
 							}
 						],
 						"datasource": "",
@@ -1771,6 +2012,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "XlDx35FYnDd3yHWjLTi3QR"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "8Lvt5jxiCOIlUPh8uEWIp7"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "5DVFBhW41gPj6R1xJVDtvm",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "f267bziauTrLCLK9dtfZnn"
 							}
 						],
 						"datasource": "",
@@ -1905,6 +2177,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "8Xricdnpgg8WGomXuhqOCo"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "bTGCGFnxu9An7gFTfzl20J"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "fI7jX7sBZnKBepDEqB2u25",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "qz5yCdsuxZlwUe7JSHDjkM"
 							}
 						],
 						"datasource": "",
@@ -2228,6 +2531,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "8Xricdnpgg8WGomXuhqOCo"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "ZQlPxu80VdgE6Sdoqpxpns"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "TYGcPUkxkwXCQjJCNiXRIb",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "2sCi3fYu4G8rziOQKPvzym"
 							}
 						],
 						"datasource": "",
@@ -2442,6 +2776,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "8Xricdnpgg8WGomXuhqOCo"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "0Fq09w6NoccTXKgd1M8qWf"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "1ceOFnL6vqiuBzGdT0lkww",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "L6KshX21qANmDjVZwfmfPk"
 							}
 						],
 						"datasource": "",
@@ -2590,6 +2955,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "8Xricdnpgg8WGomXuhqOCo"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "wBVMwsTDkkjPFYE4e1s2Hk"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "AL2Sya5aPIE3ACTCe6zWuP",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "urAhXJEGnOnwVj07rKuWpq"
 							}
 						],
 						"datasource": "",
@@ -2799,6 +3195,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "7sHoAADpcmZTUXf2si2T8Q"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "yTDogX5N9Q7tLnzkFe5IVk"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "Cz1wynaXfVEM12bJ2mA0zc",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "nV1vd3wEjGb0FXaCCxZhSB"
 							}
 						],
 						"datasource": "",
@@ -3114,6 +3541,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "9wWBF8nNlgKXWk6d0uWqs2"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "dPusKexV9im3QUBPsgxqe5"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onchange"
+						],
+						"id": "98AGt94gozqWKA332QyNFQ",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "UAh3akzpnDgnyhehROftuT"
 							}
 						],
 						"datasource": "",
@@ -3357,6 +3815,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "xPR5qvjyd8ACkabPXI2dgI"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "Gswe2c8WhxuNJg6pgAho5Z"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "2vgLxgsI4V3qViZe7qNs5o",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "T3rfzE5V5IUPmA7XiKs1GL"
 							}
 						],
 						"datasource": "",
@@ -3859,6 +4348,37 @@
 								"type": "number",
 								"datasource": "report.previousPage",
 								"id": "U4rr6HDS8Dzq6KFns1q5Nx"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "9CUWHlEhel7YDnPX9eu4VI"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "cdmCsKCO1x2JBQyHSGOEcl",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "ViYyEj9ryNVUIO32pGbz6o"
 							}
 						],
 						"datasource": "",
@@ -3990,6 +4510,37 @@
 								"type": "number",
 								"datasource": "report.nextPage",
 								"id": "2QKp20yPDUojB3TwNbGYPY"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "0tIu6jsVrTzofGguixvxIF"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "WmKHlNcQ9uDA7r9V5OGoiv",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "WJloTOQr3ZzHOeeuPcP2Wo"
 							}
 						],
 						"datasource": "",
@@ -4081,7 +4632,8 @@
 			"nodes": [
 				"v0Uy9wtslK",
 				"9gI0JbNeuX",
-				"wB9T5ttXO5"
+				"wB9T5ttXO5",
+				"LGmNDO6Rho"
 			],
 			"linkedNodes": {}
 		},
@@ -16633,10 +17185,12 @@
 			"hidden": false,
 			"nodes": [
 				"jIJdjTycyU",
-				"iNEI2tB1W4",
-				"2qIr4R51mX",
+				"MHy1sdId9g",
 				"QzGZ4dyl95",
 				"5dppQDCnJq",
+				"iNEI2tB1W4",
+				"2qIr4R51mX",
+				"keJjiXSQMX",
 				"wQt2VUFna3",
 				"1e8VedG9xh"
 			],
@@ -16701,6 +17255,27 @@
 						"state": {}
 					},
 					{
+						"type": "simple-action",
+						"id": "CK4KBiy9RSCYWUAo6rh6lK",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "limited",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
 						"type": "method",
 						"dataclass": "Product",
 						"events": [
@@ -16734,6 +17309,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "o7TxTftI4Fa4pPCuNewJJt"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "JTtVVCi9hIcDk9Yl93UnSO"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "bApO75CJaxX2A9yOZegL1c",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "q4vVXaiFIJrDo9NglVzQMc"
 							}
 						],
 						"datasource": "",
@@ -16809,6 +17415,27 @@
 						"state": {}
 					},
 					{
+						"type": "simple-action",
+						"id": "lRCgsWyNnsVVUoco7pxfEW",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "limited",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
 						"type": "method",
 						"dataclass": "Product",
 						"events": [
@@ -16842,6 +17469,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "Z2Ifnseky6CSUhjC6Cvg4T"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "KfQfrwxgHjjIRZVN6IuTeg"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "H69WAgiwf01iyduCJ78Zt7",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "3GEJRT8bjHsEOOrbnyFrCw"
 							}
 						],
 						"datasource": "",
@@ -16917,6 +17575,27 @@
 						"state": {}
 					},
 					{
+						"type": "simple-action",
+						"id": "6lxrqL1anQQ39TKAVj6uYl",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "limited",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
 						"type": "method",
 						"dataclass": "Product",
 						"events": [
@@ -16950,6 +17629,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "4xiYYrf4Xuwq3E17qXQcs5"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "UUr3WOBkn6sUSNjFhow3CD"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "hoEKctwxKeewrqpZfmyjz4",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "AuMsTBA5BRv0UVXV4ka3gZ"
 							}
 						],
 						"datasource": "",
@@ -17025,6 +17735,27 @@
 						"state": {}
 					},
 					{
+						"type": "simple-action",
+						"id": "p2XRpH8tNzmF1mStjWUUYn",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "limited",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
 						"type": "method",
 						"dataclass": "Product",
 						"events": [
@@ -17058,6 +17789,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "3x2rfbbRwB2tszIDKzy9Jq"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "yhtfHzBfs5nQw7eMLCxycm"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "1wWaz1lZQFoLC7qI3ude1R",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "2nl8ivyNX5QIu6KomOZhFP"
 							}
 						],
 						"datasource": "",
@@ -17126,7 +17888,28 @@
 							"namespace": "",
 							"dataType": "string",
 							"set": {
-								"value": "vegan alternative to cheese",
+								"value": "Salim. Salim. Milks. Dairies,Milks (liquid and powder),Milks. gluten free",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "simple-action",
+						"id": "dZEqwDCwyr7RvQfby9im00",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "strict",
 								"type": "string"
 							}
 						},
@@ -17166,6 +17949,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "4EcOjfN7WHaPJaVyn4DEHw"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "pUygoAGrHvFgQ4mCZffsga"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "rc9XqidJuZok86ivWISE8B",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "nWqh4qE9VRKc630w5rUm8m"
 							}
 						],
 						"datasource": "",
@@ -17178,7 +17992,7 @@
 						"disabled": false
 					}
 				],
-				"text": "Vegan alternative to cheese",
+				"text": "Salim · exact product description",
 				"classNames": [
 					"ai-suggest-item"
 				],
@@ -17202,7 +18016,7 @@
 			"props": {
 				"events": [],
 				"classNames": [],
-				"icon": "fa-solid fa-wand-magic-sparkles",
+				"icon": "fa-solid fa-clone",
 				"style": {}
 			},
 			"displayName": "Icon",
@@ -17234,7 +18048,28 @@
 							"namespace": "",
 							"dataType": "string",
 							"set": {
-								"value": "something sweet for a diabetic",
+								"value": "Milk. Milbona. Milks. Dairies,Milks (liquid and powder),Milks. 4 056489 884255",
+								"type": "string"
+							}
+						},
+						"state": {}
+					},
+					{
+						"type": "simple-action",
+						"id": "jE4MuYdH1Ibyxl29a8NuXT",
+						"events": [
+							"onclick"
+						],
+						"action": "set",
+						"actionType": "datasource",
+						"datasource": {
+							"name": "threshold",
+							"type": "scalar",
+							"from": "",
+							"namespace": "",
+							"dataType": "string",
+							"set": {
+								"value": "strict",
 								"type": "string"
 							}
 						},
@@ -17274,6 +18109,37 @@
 								"isHardCoded": true,
 								"hardCodedValue": "1",
 								"id": "LtFbjLO4tcqlQ8SnukOuWO"
+							},
+							{
+								"name": "threshold",
+								"type": "string",
+								"datasource": "threshold",
+								"id": "QoP6TLByBETx7pcE2SVpMu"
+							}
+						],
+						"datasource": "",
+						"returns": {
+							"name": "result",
+							"type": "object",
+							"datasource": "report"
+						},
+						"feedback": false,
+						"disabled": false
+					},
+					{
+						"type": "method",
+						"dataclass": "Product",
+						"events": [
+							"onclick"
+						],
+						"id": "ZlXhmJYcMaI60YbP1lngzU",
+						"method": "ds.Product.finishScan",
+						"params": [
+							{
+								"name": "report",
+								"type": "object",
+								"datasource": "report",
+								"id": "soJOGAiKoKWKL6B1cwTbkS"
 							}
 						],
 						"datasource": "",
@@ -17286,7 +18152,7 @@
 						"disabled": false
 					}
 				],
-				"text": "Something sweet for a diabetic",
+				"text": "Milbona Milk · exact product description",
 				"classNames": [
 					"ai-suggest-item"
 				],
@@ -17310,12 +18176,152 @@
 			"props": {
 				"events": [],
 				"classNames": [],
-				"icon": "fa-solid fa-wand-magic-sparkles",
+				"icon": "fa-solid fa-clone",
 				"style": {}
 			},
 			"displayName": "Icon",
 			"custom": {},
 			"parent": "1e8VedG9xh",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"thrnkAlNVX": {
+			"type": {
+				"resolvedName": "Radio"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-threshold"
+				],
+				"defaultValue": "limited",
+				"mode": "single",
+				"type": "radio",
+				"size": "md",
+				"datasource": "threshold",
+				"style": {},
+				"options": [
+					{
+						"label": "Lenient 0.45",
+						"value": "limited",
+						"id": "slGIukHLMHJDtpBZK9e3uZ"
+					},
+					{
+						"label": "Strict 0.97",
+						"value": "strict",
+						"id": "Lsso8VUGxQr8bEheTAArtS"
+					}
+				]
+			},
+			"displayName": "Radio",
+			"custom": {},
+			"parent": "oXo4jEhAWy",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"MHy1sdId9g": {
+			"type": {
+				"resolvedName": "Text"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-suggest-section"
+				],
+				"doc": [
+					{
+						"type": "paragraph",
+						"children": [
+							{
+								"text": "Lenient 0.45 · close in meaning"
+							}
+						]
+					}
+				],
+				"datasource": "",
+				"style": {}
+			},
+			"displayName": "Text",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"keJjiXSQMX": {
+			"type": {
+				"resolvedName": "Text"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-suggest-section"
+				],
+				"doc": [
+					{
+						"type": "paragraph",
+						"children": [
+							{
+								"text": "Strict 0.97 · the same product"
+							}
+						]
+					}
+				],
+				"datasource": "",
+				"style": {}
+			},
+			"displayName": "Text",
+			"custom": {},
+			"parent": "F9XKdjNbeP",
+			"hidden": false,
+			"nodes": [],
+			"linkedNodes": {}
+		},
+		"LGmNDO6Rho": {
+			"type": {
+				"resolvedName": "Text"
+			},
+			"isCanvas": false,
+			"props": {
+				"events": [],
+				"classNames": [
+					"ai-measuring"
+				],
+				"doc": [
+					{
+						"type": "paragraph",
+						"children": [
+							{
+								"text": ""
+							},
+							{
+								"type": "datasource",
+								"datasource": "report.measuring",
+								"children": [
+									{
+										"text": "measuring"
+									}
+								],
+								"dsType": "string",
+								"format": ""
+							},
+							{
+								"text": ""
+							}
+						]
+					}
+				],
+				"datasource": "report.measuring",
+				"style": {}
+			},
+			"displayName": "Text",
+			"custom": {},
+			"parent": "r0ZLDy8eLC",
 			"hidden": false,
 			"nodes": [],
 			"linkedNodes": {}
